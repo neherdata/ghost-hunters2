@@ -5,8 +5,10 @@
 
 import {
   Text as DefaultText,
+  type TextProps as NativeTextProps,
   useColorScheme,
   View as DefaultView,
+  type ViewProps as NativeViewProps,
 } from "react-native";
 
 import Colors from "../constants/Colors";
@@ -30,8 +32,8 @@ type ThemeProps = {
   darkColor?: string;
 };
 
-export type TextProps = ThemeProps & DefaultText["props"];
-export type ViewProps = ThemeProps & DefaultView["props"];
+export type TextProps = ThemeProps & NativeTextProps;
+export type ViewProps = ThemeProps & NativeViewProps;
 
 export function Text(props: TextProps) {
   const { style, lightColor, darkColor, ...otherProps } = props;
